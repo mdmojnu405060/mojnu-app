@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Malaysia visa, medical and service official links in one app." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: data: blob:; connect-src https:; base-uri 'none'; form-action 'none'" />
+  <title>MOJNU MALAYSIA VISA CHECK</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --gold-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(180, 83, 9, 0.14));
+      --gold-border: rgba(251, 191, 36, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-green: #22c55e;
+      --yt-red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 92px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Dynamic Banner Slider */
+    .banner {
+      position: relative;
+      width: 100%;
+      height: 245px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .banner-slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .banner-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .banner-slide.active {
+      opacity: 1;
+    }
+
+    .banner-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(
+        to top,
+        rgba(2, 6, 23, 0.90) 0%,
+        rgba(2, 6, 23, 0.52) 55%,
+        rgba(2, 6, 23, 0.18) 100%
+      );
+    }
+
+    .banner-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+      margin-bottom: 4px;
+    }
+
+    .banner-desc {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.4;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+    }
+
+    .banner-dots {
+      position: absolute;
+      bottom: 12px;
+      right: 16px;
+      z-index: 3;
+      display: flex;
+      gap: 6px;
+    }
+
+    .banner-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .banner-dot.active {
+      width: 18px;
+      background: #ffffff;
+    }
+
+    /* Scrolling Breaking News / Announcement Ticker Bar */
+    .ticker-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #fecdd3;
+      border-radius: 999px;
+      padding: 5px 12px 5px 6px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .ticker-badge {
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ticker-track-wrap {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-text {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      padding-left: 100%;
+      animation: tickerScroll var(--ticker-duration, 18s) linear infinite;
+    }
+
+    .ticker-bar:active .ticker-text {
+      animation-play-state: paused;
+    }
+
+    .ticker-arrow {
+      font-size: 15px;
+      font-weight: 800;
+      color: #475569;
+      flex-shrink: 0;
+      padding-right: 4px;
+    }
+
+    @keyframes tickerScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    /* Services Grid */
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding-left: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin-bottom: 16px;
+    }
+
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 2px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .service-card:active {
+      transform: scale(0.97);
+    }
+
+    .service-card.gold {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+    }
+
+    .service-card.has-folder {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    /* Transparent Button Background Layer + Readability Scrim */
+    .btn-bg-photo {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* একই ছবির ঝাপসা কপি পিছনে — যাতে ছবি পুরোটা দেখা যায় আবার বাটনও ফাঁকা না থাকে */
+    .btn-bg-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(14px) saturate(1.1);
+      transform: scale(1.25);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .btn-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(11, 17, 32, 0) 0%, rgba(11, 17, 32, 0.08) 50%, rgba(11, 17, 32, 0.55) 100%);
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .service-card > *:not(.btn-bg-photo):not(.btn-bg-fill):not(.btn-bg-scrim):not(.folder-badge) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .folder-badge {
+      z-index: 2;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .service-icon-wrap {
+      min-height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-icon-emoji {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .service-icon-img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+    }
+
+    .service-bn {
+      font-size: 15px;
+      line-height: 1.25;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .service-en {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .service-card.gold .service-en {
+      color: #fcd34d;
+    }
+
+    .service-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.3;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    /* YouTube Card */
+    .yt-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(19, 28, 49, 0.95));
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 16px;
+      padding: 13px 15px;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .yt-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .yt-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--yt-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .yt-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .yt-desc {
+      font-size: 12px;
+      color: #fca5a5;
+    }
+
+    .yt-cta {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    /* Clean Bottom Two-Button Footer */
+    .footer-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .footer-action-btn {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 12px;
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      line-height: 1.35;
+      transition: transform 0.12s ease, border-color 0.2s ease;
+    }
+
+    .footer-action-btn:active {
+      transform: scale(0.97);
+      border-color: var(--accent);
+    }
+
+    /* Persistent Bottom Banner Ad Bar on Front Page */
+    .bottom-ad-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 900;
+      background: #0f172a;
+      border-top: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 7px 12px;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .bottom-ad-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .ad-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(250, 204, 21, 0.18);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+
+    .bottom-ad-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bottom-ad-sub {
+      font-size: 10.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bottom-ad-btn {
+      background: #22c55e;
+      color: #052e16;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Interstitial Ad Overlay */
+    .interstitial-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .interstitial-backdrop.open {
+      display: flex;
+    }
+
+    .interstitial-card {
+      width: 100%;
+      max-width: 420px;
+      background: #131c31;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    .interstitial-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 11.5px;
+    }
+
+    .interstitial-pill {
+      background: rgba(250, 204, 21, 0.16);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .interstitial-timer {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .interstitial-box {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      border-radius: 16px;
+      padding: 22px 14px;
+      margin-bottom: 14px;
+    }
+
+    .interstitial-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .interstitial-desc {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .interstitial-target {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-bottom: 14px;
+      word-break: break-all;
+    }
+
+    .interstitial-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .interstitial-btn {
+      flex: 1;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: none;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .interstitial-btn.primary {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    .interstitial-btn.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+    }
+
+    /* Bottom Sheet Modals */
+    .sheet-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 540px;
+      background: #111a2e;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 18px 16px 32px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 0;
+      background: #111a2e;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .sheet-close {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .folder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .folder-item {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.2s ease;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .folder-item > *:not(.btn-bg-photo):not(.btn-bg-fill):not(.btn-bg-scrim) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .folder-item:active {
+      transform: scale(0.98);
+      border-color: var(--accent);
+    }
+
+    .folder-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .folder-item-bn {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .folder-item-sub {
+      font-size: 11.5px;
+      color: #e2e8f0;
+      margin-top: 2px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .folder-item-arrow {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .doc-body {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    .doc-body h3 {
+      font-size: 14px;
+      color: #38bdf8;
+      margin: 14px 0 6px;
+    }
+
+    .doc-body p {
+      margin-bottom: 8px;
+    }
+
+    .doc-body ul {
+      padding-left: 18px;
+      margin-bottom: 10px;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+
+    .faq-q {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .faq-a {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    .support-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .support-cta {
+      display: block;
+      text-align: center;
+      padding: 11px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  
+    /* ===== v1.9.0 : ছবি লোডিং, অ্যাক্সেসিবিলিটি ===== */
+    .container {
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+      padding-top: max(14px, env(safe-area-inset-top));
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    .img-pending { opacity: 0 !important; }
+    .btn-bg-photo, .btn-bg-fill, .service-icon-img { transition: opacity 0.35s ease; }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .banner.loading {
+      background-image: linear-gradient(110deg, #1e293b 30%, #334155 50%, #1e293b 70%);
+      background-size: 200% 100%;
+      animation: shimmer 1.6s linear infinite;
+    }
+    .bg-loading { position: relative; overflow: hidden; }
+    .bg-loading::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(110deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 70%);
+      background-size: 200% 100%;
+      animation: shimmer 1.6s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ===== স্পন্সর স্লাইড, পপআপ ===== */
+    .banner { cursor: default; }
+    .banner.clickable { cursor: pointer; }
+    .banner.sponsor-active .banner-overlay { display: none; }
+    .banner-slide.sponsor-img { object-fit: contain; object-position: center; background: #0b1120; }
+    .banner-invite {
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 22px 26px; gap: 8px;
+      background: linear-gradient(135deg, #064e3b, #0f172a 70%);
+    }
+    .banner-invite .invite-title { font-size: 19px; font-weight: 800; color: #ffffff; line-height: 1.35; }
+    .banner-invite .invite-text { font-size: 13.5px; color: #d1fae5; line-height: 1.5; }
+    .banner-invite .invite-cta {
+      margin-top: 4px; font-size: 12.5px; font-weight: 700; color: #0b1120;
+      background: #34d399; padding: 6px 14px; border-radius: 999px;
+    }
+    .sponsor-tag {
+      position: absolute; top: 10px; left: 10px; z-index: 4;
+      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+      background: rgba(250, 204, 21, 0.92); color: #422006;
+    }
+    .sponsor-tag[hidden] { display: none; }
+    .popup-backdrop { align-items: center; padding: 16px; }
+    .popup-card {
+      width: 100%; max-width: 420px; background: #111a2e;
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 18px; padding: 12px;
+    }
+    .popup-top { display: flex; justify-content: space-between; align-items: center; }
+    .popup-img {
+      display: block; width: 100%; max-height: 62vh; object-fit: contain;
+      border-radius: 12px; background: #0b1120; margin: 8px 0; cursor: pointer;
+    }
+    button.support-cta { border: 0; width: 100%; font: inherit; cursor: pointer; }
+    button.support-cta[hidden] { display: none; }
+    .sponsor-detail-img { display: block; width: 100%; max-height: 300px; object-fit: contain; border-radius: 12px; background: #0b1120; margin-bottom: 10px; }
+    .sponsor-note { font-size: 12px; color: #94a3b8; margin-top: 10px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-text { animation: none; padding-left: 0; white-space: normal; }
+      .banner.loading, .bg-loading::before { animation: none; }
+      .banner-slide, .btn-bg-photo, .btn-bg-fill, .service-icon-img { transition: none; }
+    }
+</style>
+</head>
+<body>
+  <div class="container">
+    <!-- Banner Slider -->
+    <div class="banner loading" id="bannerBox">
+      <div class="banner-slides" id="bannerSlides"></div>
+      <div class="banner-overlay">
+        <div class="banner-title" id="bannerTitle">WELCOME TO MALAYSIA</div>
+        <div class="banner-desc" id="bannerDesc">আপনার প্রয়োজনীয় সব সার্ভিস এক জায়গায়</div>
+      </div>
+      <div class="sponsor-tag" id="bannerSponsorTag" hidden>বিজ্ঞাপন</div>
+      <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
+    </div>
+
+    <!-- Announcement Ticker (tap to expand) -->
+    <div class="ticker-bar" id="tickerBar" role="button" tabindex="0" aria-label="জরুরি ঘোষণার বিস্তারিত দেখুন">
+      <div class="ticker-badge" id="tickerBadge">📢 জরুরি খবর</div>
+      <div class="ticker-track-wrap">
+        <div class="ticker-text" id="tickerText">গুরুত্বপূর্ণ ঘোষণা লোড হচ্ছে...</div>
+      </div>
+      <div class="ticker-arrow" aria-hidden="true">›</div>
+    </div>
+
+    <!-- Services -->
+    <div class="section-title">
+      <span>প্রয়োজনীয় সার্ভিসসমূহ</span>
+      <span class="status-pill" id="liveStatus" role="status" aria-live="polite">Live Config</span>
+    </div>
+    <div class="grid" id="servicesGrid"></div>
+
+    <!-- YouTube Card -->
+    <a class="yt-card" id="ytCard" href="https://youtube.com/@mojnuthegamer245?si=Wn-43GgwpkUK1JMq">
+      <div class="yt-left">
+        <div class="yt-badge" aria-hidden="true">▶</div>
+        <div>
+          <div class="yt-title" id="ytTitle">MOJNU THE GAMER</div>
+          <div class="yt-desc" id="ytDesc">আমাদের YouTube Channel</div>
+        </div>
+      </div>
+      <div class="yt-cta">ভিজিট করুন</div>
+    </a>
+
+    <div class="footer-actions">
+      <button type="button" class="footer-action-btn" onclick="openInfoModal('policy_gov')">🛡️ প্রাইভেসি পলিসি অ্যান্ড গভর্নমেন্ট ডিসক্লেইমার</button>
+      <button type="button" class="footer-action-btn" onclick="openInfoModal('help')">💬 হেল্প সেন্টার</button>
+    </div>
+  </div>
+
+  <!-- Bottom info banner (config থেকে চালু/বন্ধ হয়) -->
+  <div class="bottom-ad-bar" id="bottomAdBar">
+    <div class="bottom-ad-inner" id="bottomAdInner" role="button" tabindex="0">
+      <div style="min-width:0; flex:1;">
+        <span class="ad-tag" id="bottomAdTag">INFO</span>
+        <div class="bottom-ad-title" id="bottomAdTitle">মালয়েশিয়া ভিসা, মেডিকেল ও রেট চেক এক অ্যাপে</div>
+        <div class="bottom-ad-sub" id="bottomAdSub">WhatsApp: +60176067689 • Facebook Support</div>
+      </div>
+      <div class="bottom-ad-btn" id="bottomAdCta">দেখুন ›</div>
+    </div>
+  </div>
+
+  <!-- Sponsor popup (প্রতিবার অ্যাপে ঢুকলে) -->
+  <div class="sheet-backdrop popup-backdrop" id="sponsorPopup" onclick="handleBackdropClick(event, 'sponsorPopup')">
+    <div class="popup-card" role="dialog" aria-modal="true" aria-label="বিজ্ঞাপন">
+      <div class="popup-top">
+        <span class="ad-tag">বিজ্ঞাপন</span>
+        <button type="button" class="sheet-close" aria-label="বন্ধ করুন" onclick="closeModal('sponsorPopup')">বন্ধ ✕</button>
+      </div>
+      <img id="popupImg" class="popup-img" alt="" />
+      <button type="button" class="support-cta" id="popupMore" hidden>বিস্তারিত দেখুন ›</button>
+    </div>
+  </div>
+
+  <!-- Folder / Sub-Options Modal -->
+  <div class="sheet-backdrop" id="folderModal" onclick="handleBackdropClick(event, 'folderModal')">
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="folderTitle">
+      <div class="sheet-header">
+        <div class="sheet-title" id="folderTitle">অপশনসমূহ</div>
+        <button type="button" class="sheet-close" aria-label="বন্ধ করুন" onclick="closeModal('folderModal')">বন্ধ ✕</button>
+      </div>
+      <div class="folder-list" id="folderList"></div>
+    </div>
+  </div>
+
+  <!-- Ticker / Policy / Help Modal -->
+  <div class="sheet-backdrop" id="infoModal" onclick="handleBackdropClick(event, 'infoModal')">
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+      <div class="sheet-header">
+        <div class="sheet-title" id="infoTitle">তথ্য</div>
+        <button type="button" class="sheet-close" aria-label="বন্ধ করুন" onclick="closeModal('infoModal')">বন্ধ ✕</button>
+      </div>
+      <div class="doc-body" id="infoBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // ======== কনফিগ উৎস ========
+    // আপনার GitHub config.json-এর Raw URL। বদলাতে চাইলে শুধু এই লাইন সম্পাদনা করুন।
+    const CONFIG_URL = "https://raw.githubusercontent.com/mdmojnu405060/Malaysia-visa-check/refs/heads/main/config.json";
+    const CONFIG_CACHE_KEY = "mojnuVisaCheck.config.v2";
+    const CONFIG_TIMEOUT_MS = 8000;
+    const DEFAULT_SUPPORT_EMAIL = "mojnu405060@gmail.com";
+    const DEFAULT_WHATSAPP = "+60176067689";
+    const DEFAULT_FACEBOOK = "https://www.facebook.com/share/19dgVNf7Mr/";
+
+    const DEFAULT_CONFIG = {
+      "banner": {
+        "title": "WELCOME TO MALAYSIA",
+        "desc": "আপনার প্রয়োজনীয় সব সার্ভিস এক জায়গায়",
+        "slideInterval": 3500,
+        "slides": [
+          {
+            "image": "https://raw.githubusercontent.com/mdmojnu405060/Malaysia-visa-check/refs/heads/main/file_000000003d788206bf5e716d05783145.png"
+          },
+          {
+            "invite": true,
+            "title": "আপনার ব্যবসার বিজ্ঞাপন এখানে দিন",
+            "text": "হালাল ব্যবসার স্পন্সর হতে চাইলে যোগাযোগ করুন",
+            "sponsor": {
+              "title": "স্পন্সর হতে যোগাযোগ করুন",
+              "text": "আপনার দোকান বা সেবার বিজ্ঞাপন (ছবি, ঠিকানা ও দামসহ) এই অ্যাপে দিতে চাইলে নিচের মাধ্যমে যোগাযোগ করুন।",
+              "whatsapp": "+60176067689",
+              "facebook": "https://www.facebook.com/share/19dgVNf7Mr/",
+              "email": "mojnu405060@gmail.com"
+            }
+          }
+        ]
+      },
+      "ticker": {
+        "enabled": true,
+        "badge": "জরুরি খবর",
+        "text": "গুরুত্বপূর্ণ ঘোষণা: এটি কোনো সরকারি অ্যাপ নয়; সরকারি পোর্টালের তথ্য অফিসিয়াল সাইটে যাচাই করুন। যেকোনো সহায়তায় WhatsApp (+60176067689) বা Facebook পেজে যোগাযোগ করুন।",
+        "fullTitle": "জরুরি খবর ও গুরুত্বপূর্ণ ঘোষণা",
+        "fullDetails": "এটি কোনো সরকারি অ্যাপ নয়। ব্যবহারকারীদের সুবিধার্থে মালয়েশিয়ার অফিসিয়াল সরকারি ও পাবলিক ওয়েবসাইটের লিংক একসাথে দেওয়া হয়েছে। ভিসা, মেডিকেল বা রেট সংক্রান্ত তথ্য মূল ওয়েবসাইটে যাচাই করে নেবেন।\n\nযোগাযোগ ও সাপোর্ট:\n• WhatsApp: +60176067689\n• Facebook: https://www.facebook.com/share/19dgVNf7Mr/",
+        "speedSeconds": 18
+      },
+      "contact": {
+        "whatsapp": "+60176067689",
+        "facebook": "https://www.facebook.com/share/19dgVNf7Mr/",
+        "supportEmail": "mojnu405060@gmail.com",
+        "privacyPolicyUrl": "https://mdmojnu405060.github.io/Malaysia-visa-check/privacy-policy-malaysia-visa-services.html"
+      },
+      "ads": {
+        "enabled": true,
+        "provider": "admob_native_bridge",
+        "websiteOpenAd": {
+          "enabled": true,
+          "adUnitId": "ca-app-pub-6046953476235601/7089651247",
+          "everyNthOpen": 1,
+          "minGapSeconds": 5
+        },
+        "bottomBanner": {
+          "enabled": true,
+          "adUnitId": "ca-app-pub-6046953476235601/7514650519",
+          "rotateIntervalMs": 6000,
+          "slides": [
+            {
+              "tag": "SUPPORT • সাপোর্ট",
+              "title": "মালয়েশিয়া ভিসা, মেডিকেল ও রেট চেক এক অ্যাপে",
+              "sub": "অফিসিয়াল পোর্টাল ডিরেক্টরি • WhatsApp: +60176067689",
+              "url": "https://www.facebook.com/share/19dgVNf7Mr/"
+            },
+            {
+              "tag": "UPDATE • আপডেট",
+              "title": "বিমানের টিকিট ও ESKL অ্যাপয়েন্টমেন্ট আপডেট",
+              "sub": "AirAsia • Biman Bangladesh • দ্রুত লিংক অ্যাক্সেস",
+              "url": "https://wa.me/60176067689"
+            }
+          ]
+        },
+        "appOpenAd": {
+          "enabled": true,
+          "adUnitId": "ca-app-pub-6046953476235601/7836717160",
+          "minGapSeconds": 120
+        }
+      },
+      "youtube": {
+        "title": "MOJNU THE GAMER",
+        "desc": "আমাদের YouTube Channel",
+        "url": "https://youtube.com/@mojnuthegamer245?si=Wn-43GgwpkUK1JMq"
+      },
+      "appInfo": {
+        "appName": "MOJNU MALAYSIA VISA CHECK",
+        "version": "1.9.1",
+        "developer": "MOJNU THE GAMER",
+        "supportEmail": "mojnu405060@gmail.com",
+        "whatsapp": "+60176067689",
+        "facebook": "https://www.facebook.com/share/19dgVNf7Mr/",
+        "lastUpdated": "December 2026"
+      },
+      "services": [
+        {
+          "key": "visa_group",
+          "icon": "🛂",
+          "bgImage": "",
+          "bgOpacity": 1,
+          "bn": "ভিসা চেক",
+          "en": "Visa Check",
+          "sub": "Worker / Student / Tourist",
+          "gold": false,
+          "active": true,
+          "options": [
+            {
+              "icon": "👷",
+              "bgImage": "",
+              "bgOpacity": 1,
+              "bn": "ওয়ার্ক পারমিট / ওয়ার্কার ভিসা চেক",
+              "en": "Worker Visa / Work Permit Check",
+              "sub": "Malaysia ePASS / Immigration Check",
+              "url": "https://imigresen-online.imi.gov.my/eservices/checkEpassValid?hl=en-GB"
+            },
+            {
+              "icon": "🎓",
+              "bgImage": "",
+              "bgOpacity": 1,
+              "bn": "স্টুডেন্ট ভিসা চেক",
+              "en": "Student Visa Check",
+              "sub": "EMGS Application Status",
+              "url": "https://visa.educationmalaysia.gov.my/emgs/application/searchForm/"
+            },
+            {
+              "icon": "🧳",
+              "bgImage": "",
+              "bgOpacity": 1,
+              "bn": "টুরিস্ট ভিসা চেক",
+              "en": "Tourist Visa Check",
+              "sub": "Malaysia eVisa Status Check",
+              "url": "https://malaysiavisa.imi.gov.my/evisa/check-evisa"
+            }
+          ]
+        },
+        {
+          "key": "medical",
+          "icon": "🏥",
+          "bgImage": "",
+          "bgOpacity": 1,
+          "bn": "মেডিকেল চেক",
+          "en": "Medical Check",
+          "sub": "FOMEMA Status",
+          "url": "https://eservices.imi.gov.my/myimms/FomemaStatus?lang=en&module=fomema",
+          "gold": false,
+          "active": true
+        },
+        {
+          "key": "cidb",
+          "icon": "👷",
+          "bgImage": "",
+          "bgOpacity": 1,
+          "bn": "CIDB চেক",
+          "en": "CIDB Check",
+          "sub": "Worker Registration",
+          "url": "https://cims.cidb.gov.my/PBSearchv3/finder?lang=ms",
+          "gold": false,
+          "active": true
+        },
+        {
+          "key": "exchange",
+          "icon": "💱",
+          "bgImage": "",
+          "bgOpacity": 1,
+          "bn": "আজকের টাকার রেট",
+          "en": "Exchange Rate",
+          "sub": "MYR → BDT / NPR / IDR",
+          "url": "https://democorp.digitalmta.com/exchange",
+          "gold": false,
+          "active": true
+        },
+        {
+          "key": "gold",
+          "icon": "🪙",
+          "bgImage": "",
+          "bgOpacity": 1,
+          "bn": "স্বর্ণের আজকের রেট",
+          "en": "Today's Gold Rate",
+          "sub": "916 • 999 Gold",
+          "url": "https://chiangheng.com/",
+          "gold": true,
+          "active": true
+        },
+        {
+          "key": "passport",
+          "icon": "📘",
+          "bgImage": "",
+          "bgOpacity": 1,
+          "bn": "পাসপোর্ট চেক",
+          "en": "Passport Check",
+          "sub": "Passport Services",
+          "url": "https://imigresen-online.imi.gov.my/eservices/main",
+          "gold": false,
+          "active": true
+        },
+        {
+          "key": "eskl_appointment",
+          "icon": "📅",
+          "bgImage": "",
+          "bgOpacity": 1,
+          "bn": "ESKL অ্যাপয়েন্টমেন্ট",
+          "en": "ESKL Appointment",
+          "sub": "Book Appointment Slot",
+          "url": "https://www.expatservicesmy.com/ESKLPublicportal/Appointment/BookAppointment",
+          "gold": false,
+          "active": true
+        },
+        {
+          "key": "flight_group",
+          "icon": "✈️",
+          "bgImage": "",
+          "bgOpacity": 1,
+          "bn": "বিমানের টিকিট",
+          "en": "Flight Ticket",
+          "sub": "AirAsia / Biman Bangladesh",
+          "gold": false,
+          "active": true,
+          "options": [
+            {
+              "icon": "🛫",
+              "bgImage": "",
+              "bgOpacity": 1,
+              "bn": "এয়ার এশিয়া (AirAsia)",
+              "en": "AirAsia Flight Booking",
+              "sub": "airasia.com",
+              "url": "https://www.airasia.com/en/gb/"
+            },
+            {
+              "icon": "🇧🇩",
+              "bgImage": "",
+              "bgOpacity": 1,
+              "bn": "বিমান বাংলাদেশ এয়ারলাইন্স",
+              "en": "Biman Bangladesh Airlines",
+              "sub": "biman-airlines.com",
+              "url": "https://www.biman-airlines.com/#gsc.tab=0"
+            }
+          ]
+        }
+      ],
+      "imageCache": {
+        "enabled": true,
+        "maxEntries": 40,
+        "maxTotalMB": 20,
+        "maxImageMB": 4,
+        "maxAgeDays": 7,
+        "fetchTimeoutMs": 25000
+      },
+      "entryPopup": {
+        "enabled": false,
+        "image": "",
+        "sponsor": {
+          "name": "",
+          "title": "",
+          "text": "",
+          "address": "",
+          "phone": "",
+          "whatsapp": "",
+          "website": "",
+          "facebook": "",
+          "email": ""
+        }
+      }
+    };
+
+    let currentConfig = DEFAULT_CONFIG;
+    let slideTimer = null;
+    let sliderToken = 0;
+    let bottomAdTimer = null;
+    let bottomAdIndex = 0;
+    let lastRenderedJson = "";
+
+    let pendingAdAction = null;
+    let adFallbackTimer = null;
+    let lastFocusedEl = null;
+
+    // ======== ছোট সহায়ক ফাংশন ========
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function isImageUrl(val) {
+      return typeof val === "string" && (val.startsWith("https://") || val.startsWith("data:image/"));
+    }
+
+    // শুধু https / tel / mailto গ্রহণ করে
+    function safeUrl(u) {
+      const v = String(u || "").trim();
+      if (!v || /[\s<>`\\]/.test(v)) return "";
+      try {
+        const parsed = new URL(v);
+        if (parsed.protocol === "https:" && parsed.hostname && !parsed.username && !parsed.password) return parsed.href;
+        if ((parsed.protocol === "tel:" || parsed.protocol === "mailto:") && parsed.pathname) return v;
+      } catch (_) {}
+      return "";
+    }
+
+    function deepMerge(base, incoming) {
+      if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) return base;
+      const out = Array.isArray(base) ? [...base] : { ...base };
+      Object.keys(incoming).forEach((key) => {
+        const value = incoming[key];
+        if (value && typeof value === "object" && !Array.isArray(value) && base && typeof base[key] === "object" && !Array.isArray(base[key])) {
+          out[key] = deepMerge(base[key], value);
+        } else if (value !== undefined) out[key] = value;
+      });
+      return out;
+    }
+
+    function clampNum(v, min, max, fallback) {
+      const n = Number(v);
+      return Number.isFinite(n) && n > 0 ? Math.max(min, Math.min(max, n)) : fallback;
+    }
+
+    function validEmail(e) {
+      return typeof e === "string" && /^[^\s@<>"'`\\]+@[^\s@<>"'`\\]+\.[^\s@<>"'`\\]+$/.test(e.trim());
+    }
+
+    function getSupportEmail() {
+      const e = currentConfig.contact && currentConfig.contact.supportEmail;
+      return validEmail(e) ? e.trim() : DEFAULT_SUPPORT_EMAIL;
+    }
+
+    function getMailtoUrl() {
+      return "mailto:" + getSupportEmail() + "?subject=" + encodeURIComponent("MOJNU MALAYSIA VISA CHECK সাপোর্ট");
+    }
+
+    function getWhatsAppUrl() {
+      const raw = (currentConfig.contact && currentConfig.contact.whatsapp) || DEFAULT_WHATSAPP;
+      const clean = String(raw).replace(/[^0-9]/g, "");
+      return "https://wa.me/" + (clean || DEFAULT_WHATSAPP.replace(/[^0-9]/g, ""));
+    }
+
+    function getFacebookUrl() {
+      return safeUrl(currentConfig.contact && currentConfig.contact.facebook) || DEFAULT_FACEBOOK;
+    }
+
+    // নিজের সাপোর্ট লিংকে (WhatsApp / Facebook / ইমেইল / ফোন) কখনও বিজ্ঞাপন দেখানো হয় না
+    function isSupportUrl(u) {
+      try {
+        const parsed = new URL(u);
+        if (parsed.protocol === "mailto:" || parsed.protocol === "tel:") return true;
+        const h = parsed.hostname.replace(/^www\./, "");
+        return h === "wa.me" || h === "fb.com" || h === "facebook.com" || h.endsWith(".facebook.com");
+      } catch (e) { return false; }
+    }
+
+    // ======== স্পন্সর ডেটা যাচাই ========
+    function cleanText(v, max) {
+      return String(v == null ? "" : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, max);
+    }
+
+    function cleanPhone(v) {
+      const s = String(v || "").trim();
+      return /^\+?[0-9][0-9 \-]{4,18}$/.test(s) ? s : "";
+    }
+
+    function normalizeSponsor(sp) {
+      if (!sp || typeof sp !== "object" || Array.isArray(sp)) return null;
+      const out = {
+        name: cleanText(sp.name, 60), title: cleanText(sp.title, 90), text: cleanText(sp.text, 1500),
+        address: cleanText(sp.address, 300), phone: cleanPhone(sp.phone), whatsapp: cleanPhone(sp.whatsapp),
+        website: safeUrl(sp.website), facebook: safeUrl(sp.facebook),
+        email: validEmail(sp.email) ? sp.email.trim() : "", image: isImageUrl(sp.image) ? sp.image : ""
+      };
+      const has = out.title || out.name || out.text || out.phone || out.whatsapp || out.website || out.facebook || out.email;
+      return has ? out : null;
+    }
+
+    // banner.slides না থাকলে পুরোনো images তালিকা থেকে সাধারণ (ক্লিকহীন) স্লাইড বানায়
+    function normalizeSlides(banner) {
+      let src = Array.isArray(banner.slides) ? banner.slides : null;
+      if (!src) {
+        const imgs = Array.isArray(banner.images) ? banner.images : (banner.image ? [banner.image] : []);
+        src = imgs.map((i) => ({ image: i }));
+      }
+      return src.filter((s) => s && typeof s === "object").map((s) => {
+        const sponsor = normalizeSponsor(s.sponsor);
+        return {
+          image: isImageUrl(s.image) ? s.image : "",
+          invite: s.invite === true && !!sponsor,
+          title: cleanText(s.title, 80),
+          text: cleanText(s.text, 160),
+          sponsor
+        };
+      }).filter((s) => s.image || s.invite).slice(0, 12);
+    }
+
+    function normalizePopup(p) {
+      const b = p && typeof p === "object" && !Array.isArray(p) ? p : {};
+      return { enabled: b.enabled === true, image: isImageUrl(b.image) ? b.image : "", sponsor: normalizeSponsor(b.sponsor) };
+    }
+
+    // ======== কনফিগ যাচাই ========
+    function normalizeConfig(input) {
+      if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Invalid config format");
+      const cfg = deepMerge(DEFAULT_CONFIG, input);
+      cfg.banner.slides = normalizeSlides(cfg.banner);
+      cfg.entryPopup = normalizePopup(cfg.entryPopup);
+      cfg.contact.facebook = safeUrl(cfg.contact.facebook);
+      cfg.contact.privacyPolicyUrl = safeUrl(cfg.contact.privacyPolicyUrl);
+      if (!validEmail(cfg.contact.supportEmail)) cfg.contact.supportEmail = DEFAULT_SUPPORT_EMAIL;
+      cfg.youtube.url = safeUrl(cfg.youtube.url);
+      cfg.ads.bottomBanner.slides = (Array.isArray(cfg.ads.bottomBanner.slides) ? cfg.ads.bottomBanner.slides : []).map(slide => ({
+        ...slide, url: safeUrl(slide && slide.url)
+      }));
+      cfg.services = (Array.isArray(cfg.services) ? cfg.services : []).filter(s => s && typeof s === "object").map(service => ({
+        ...service,
+        url: safeUrl(service.url),
+        options: Array.isArray(service.options)
+          ? service.options.filter(o => o && typeof o === "object" && safeUrl(o.url)).map(o => ({ ...o, url: safeUrl(o.url) }))
+          : []
+      }));
+      {
+        const ao = cfg.ads.appOpenAd;
+        ao.minGapSeconds = Math.round(clampNum(ao.minGapSeconds, 30, 3600, 120));
+      }
+      {
+        const a = cfg.ads.websiteOpenAd;
+        a.everyNthOpen = Math.round(clampNum(a.everyNthOpen, 1, 20, 1));
+        const g = Number(a.minGapSeconds);
+        a.minGapSeconds = Number.isFinite(g) ? Math.max(0, Math.min(3600, g)) : 0;
+      }
+      cfg.banner.slideInterval = clampNum(cfg.banner.slideInterval, 1500, 20000, 3500);
+      cfg.ads.bottomBanner.rotateIntervalMs = clampNum(cfg.ads.bottomBanner.rotateIntervalMs, 3000, 30000, 6000);
+      const ic = cfg.imageCache;
+      ic.enabled = ic.enabled !== false;
+      ic.maxEntries = Math.round(clampNum(ic.maxEntries, 10, 100, 40));
+      ic.maxTotalMB = clampNum(ic.maxTotalMB, 5, 50, 20);
+      ic.maxImageMB = clampNum(ic.maxImageMB, 0.5, 8, 4);
+      ic.maxAgeDays = clampNum(ic.maxAgeDays, 1, 60, 7);
+      ic.fetchTimeoutMs = Math.round(clampNum(ic.fetchTimeoutMs, 5000, 60000, 25000));
+      return cfg;
+    }
+
+    // ======== ছবি ক্যাশ (IndexedDB) — স্লো নেট/অফলাইনে দ্রুত লোডের জন্য ========
+    // প্রথমবার ছবি নামলে ফোনে সংরক্ষিত হয়; পরের বার সঙ্গে সঙ্গে ফোন থেকে দেখায়।
+    const IMG_DB_NAME = "mojnuVisaCheckImages";
+    const IMG_STORE = "images";
+    const imgObjectUrls = new Map();
+    const imgInflight = new Map();
+    const usedImageKeys = new Set();
+    let imgDbPromise = null;
+    let pruneTimer = null;
+
+    function imageCacheCfg() {
+      return (currentConfig && currentConfig.imageCache) || DEFAULT_CONFIG.imageCache;
+    }
+
+    function openImgDb() {
+      if (imgDbPromise) return imgDbPromise;
+      imgDbPromise = new Promise((resolve) => {
+        try {
+          if (!window.indexedDB) return resolve(null);
+          const rq = indexedDB.open(IMG_DB_NAME, 1);
+          rq.onupgradeneeded = () => { try { rq.result.createObjectStore(IMG_STORE, { keyPath: "key" }); } catch (e) {} };
+          rq.onsuccess = () => resolve(rq.result);
+          rq.onerror = () => resolve(null);
+          rq.onblocked = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+      return imgDbPromise;
+    }
+
+    function idbRun(mode, fn) {
+      return openImgDb().then((db) => new Promise((resolve) => {
+        if (!db) return resolve(null);
+        try {
+          const tx = db.transaction(IMG_STORE, mode);
+          const store = tx.objectStore(IMG_STORE);
+          const req = fn(store);
+          if (req) {
+            req.onsuccess = () => resolve(req.result === undefined ? true : req.result);
+            req.onerror = () => resolve(null);
+          } else {
+            tx.oncomplete = () => resolve(true);
+          }
+          tx.onerror = () => resolve(null);
+          tx.onabort = () => resolve(null);
+        } catch (e) { resolve(null); }
+      }));
+    }
+
+    const idbGet = (key) => idbRun("readonly", (s) => s.get(key));
+    const idbPut = (rec) => idbRun("readwrite", (s) => s.put(rec));
+    const idbDelete = (key) => idbRun("readwrite", (s) => s.delete(key));
+    const idbAll = () => idbRun("readonly", (s) => s.getAll());
+
+    function imgKey(url, trim) { return (trim ? "trim|" : "raw|") + url; }
+
+    function imgObjectUrl(key, blob) {
+      if (imgObjectUrls.has(key)) return imgObjectUrls.get(key);
+      const u = URL.createObjectURL(blob);
+      imgObjectUrls.set(key, u);
+      return u;
+    }
+
+    // ছবির ফাঁকা কিনারা কেটে দেয় (ব্লব থেকে — CORS সমস্যা নেই)
+    function trimBlob(blob) {
+      return new Promise((resolve) => {
+        const objUrl = URL.createObjectURL(blob);
+        const probe = new Image();
+        const done = (b) => { URL.revokeObjectURL(objUrl); resolve(b); };
+        probe.onerror = () => done(blob);
+        probe.onload = function () {
+          try {
+            const w = probe.naturalWidth, h = probe.naturalHeight;
+            if (!w || !h) return done(blob);
+            const k = Math.min(1, 1200 / Math.max(w, h));
+            const cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k));
+            const cv = document.createElement("canvas");
+            cv.width = cw; cv.height = ch;
+            const cx = cv.getContext("2d", { willReadFrequently: true });
+            cx.drawImage(probe, 0, 0, cw, ch);
+            const d = cx.getImageData(0, 0, cw, ch).data;
+            const emptyLine = (isRow, n, len) => {
+              let mn = 255, mx = 0;
+              for (let j = 0; j < len; j++) {
+                const i = (isRow ? (n * cw + j) : (j * cw + n)) * 4;
+                if (d[i + 3] > 200) {
+                  const lo = Math.min(d[i], d[i + 1], d[i + 2]), hi = Math.max(d[i], d[i + 1], d[i + 2]);
+                  if (lo < mn) mn = lo;
+                  if (hi > mx) mx = hi;
+                  if (mx - mn > 10) return false;
+                }
+              }
+              return true;
+            };
+            let t = 0, b = ch - 1, l = 0, r = cw - 1;
+            const maxY = Math.floor(ch * 0.4), maxX = Math.floor(cw * 0.4);
+            while (t < maxY && emptyLine(true, t, cw)) t++;
+            while (ch - 1 - b < maxY && emptyLine(true, b, cw)) b--;
+            while (l < maxX && emptyLine(false, l, ch)) l++;
+            while (cw - 1 - r < maxX && emptyLine(false, r, ch)) r--;
+            const sw = r - l + 1, sh = b - t + 1;
+            if ((t === 0 && l === 0 && b === ch - 1 && r === cw - 1) || sw < 20 || sh < 20) return done(blob);
+            const out = document.createElement("canvas");
+            out.width = sw; out.height = sh;
+            out.getContext("2d").drawImage(cv, l, t, sw, sh, 0, 0, sw, sh);
+            if (!out.toBlob) return done(blob);
+            out.toBlob((nb) => done(nb || blob), "image/png");
+          } catch (e) { done(blob); }
+        };
+        probe.src = objUrl;
+      });
+    }
+
+    function fetchAndCacheImage(url, trim, cfg) {
+      const key = imgKey(url, trim);
+      if (imgInflight.has(key)) return imgInflight.get(key);
+      const p = (async () => {
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), cfg.fetchTimeoutMs) : null;
+        try {
+          const res = await fetch(url, { mode: "cors", credentials: "omit", referrerPolicy: "no-referrer", signal: controller ? controller.signal : undefined });
+          if (!res.ok) return null;
+          let blob = await res.blob();
+          if (!blob || !blob.size || blob.size > cfg.maxImageMB * 1048576) return null;
+          if (blob.type && !/^image\//i.test(blob.type)) return null;
+          if (trim) blob = await trimBlob(blob);
+          const now = Date.now();
+          idbPut({ key, blob, size: blob.size, savedAt: now, usedAt: now }).then((ok) => {
+            if (ok === null) schedulePrune();
+          });
+          schedulePrune();
+          return blob;
+        } catch (e) {
+          return null;
+        } finally {
+          if (timer) clearTimeout(timer);
+          imgInflight.delete(key);
+        }
+      })();
+      imgInflight.set(key, p);
+      return p;
+    }
+
+    async function getCachedImageBlob(url, trim, cfg) {
+      const key = imgKey(url, trim);
+      const rec = await idbGet(key);
+      if (!rec || !rec.blob) return null;
+      const now = Date.now();
+      // পুরোনো হলে ব্যাকগ্রাউন্ডে নতুন কপি নামিয়ে রাখে; এখন পুরোনোটাই দেখায়
+      if (now - (rec.savedAt || 0) > cfg.maxAgeDays * 86400000) fetchAndCacheImage(url, trim, cfg);
+      else if (now - (rec.usedAt || 0) > 86400000) idbPut({ ...rec, usedAt: now });
+      return rec.blob;
+    }
+
+    function applyImgSrc(imgs, src) {
+      return Promise.all(imgs.map((im) => new Promise((resolve) => {
+        im.onload = () => resolve(true);
+        im.onerror = () => resolve(false);
+        im.src = src;
+      }))).then((arr) => arr.every(Boolean));
+    }
+
+    // ছবি লোড: ক্যাশ → নেটওয়ার্ক (ক্যাশে সেভ) → সরাসরি URL। সফল হলে true।
+    async function loadImageInto(imgs, url, opts) {
+      const trim = !!(opts && opts.trim);
+      if (typeof url !== "string" || !url) return false;
+      if (url.startsWith("data:")) return applyImgSrc(imgs, url);
+      const cfg = imageCacheCfg();
+      const key = imgKey(url, trim);
+      usedImageKeys.add(key);
+      if (cfg.enabled) {
+        let blob = await getCachedImageBlob(url, trim, cfg);
+        if (blob) {
+          if (await applyImgSrc(imgs, imgObjectUrl(key, blob))) return true;
+          imgObjectUrls.delete(key);
+          idbDelete(key);
+        }
+        blob = await fetchAndCacheImage(url, trim, cfg);
+        if (blob && await applyImgSrc(imgs, imgObjectUrl(key, blob))) return true;
+      }
+      return applyImgSrc(imgs, url);
+    }
+
+    function schedulePrune() {
+      clearTimeout(pruneTimer);
+      pruneTimer = setTimeout(pruneImageCache, 4000);
+    }
+
+    // সীমা ছাড়ালে সবচেয়ে কম ব্যবহৃত ছবি মুছে ফেলে
+    async function pruneImageCache() {
+      const cfg = imageCacheCfg();
+      const all = await idbAll();
+      if (!Array.isArray(all)) return;
+      const now = Date.now();
+      const maxBytes = cfg.maxTotalMB * 1048576;
+      const hardAge = cfg.maxAgeDays * 4 * 86400000;
+      let list = all.sort((a, b) => (a.usedAt || 0) - (b.usedAt || 0));
+      for (const r of list.slice()) {
+        if (!usedImageKeys.has(r.key) && now - (r.usedAt || 0) > hardAge) { await idbDelete(r.key); list = list.filter(x => x !== r); }
+      }
+      let total = list.reduce((s, r) => s + (r.size || 0), 0);
+      for (const r of list) {
+        if (list.length <= cfg.maxEntries && total <= maxBytes) break;
+        if (usedImageKeys.has(r.key)) continue;
+        await idbDelete(r.key);
+        total -= (r.size || 0);
+        list = list.filter(x => x !== r);
+      }
+    }
+
+    // ======== ছবিসহ UI উপাদান ========
+    function createIconElement(iconVal, fallbackEmoji = "🔗", imgClass = "service-icon-img", emojiClass = "service-icon-emoji") {
+      if (isImageUrl(iconVal)) {
+        const img = document.createElement("img");
+        img.alt = "";
+        img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+        img.className = imgClass + " img-pending";
+        loadImageInto([img], iconVal, { trim: false }).then((ok) => {
+          if (ok) { img.classList.remove("img-pending"); return; }
+          const fb = document.createElement("span");
+          fb.className = emojiClass;
+          fb.textContent = fallbackEmoji;
+          img.replaceWith(fb);
+        });
+        return img;
+      }
+      const span = document.createElement("span");
+      span.className = emojiClass;
+      span.textContent = iconVal || fallbackEmoji;
+      return span;
+    }
+
+    function attachButtonBackgroundImage(el, item) {
+      const bgUrl = item && item.bgImage ? String(item.bgImage).trim() : "";
+      if (!isImageUrl(bgUrl)) return;
+      const op = Number(item.bgOpacity);
+      const opacity = (!Number.isNaN(op) && op >= 0 && op <= 1) ? String(op) : "1";
+
+      const fill = document.createElement("img");
+      fill.alt = ""; fill.setAttribute("aria-hidden", "true"); fill.decoding = "async";
+      fill.className = "btn-bg-fill img-pending"; fill.style.opacity = opacity;
+      const photo = document.createElement("img");
+      photo.alt = ""; photo.setAttribute("aria-hidden", "true"); photo.decoding = "async";
+      photo.className = "btn-bg-photo img-pending"; photo.style.opacity = opacity;
+      const scrim = document.createElement("div");
+      scrim.className = "btn-bg-scrim";
+
+      el.classList.add("bg-loading");
+      el.prepend(scrim); el.prepend(photo); el.prepend(fill);
+
+      loadImageInto([photo, fill], bgUrl, { trim: true }).then((ok) => {
+        el.classList.remove("bg-loading");
+        if (ok) { photo.classList.remove("img-pending"); fill.classList.remove("img-pending"); }
+        else { photo.remove(); fill.remove(); scrim.remove(); }
+      });
+    }
+
+    // ======== লিংক খোলা ========
+    function navigateDirect(url) {
+      url = safeUrl(url);
+      if (!url) return;
+      if (window.AndroidBridge && typeof window.AndroidBridge.openUrl === "function") {
+        try { window.AndroidBridge.openUrl(url); return; } catch (e) { /* নিচের ফলব্যাক */ }
+      }
+      if (/^(mailto:|tel:)/i.test(url)) { window.location.href = url; return; }
+      const win = window.open(url, "_blank");
+      if (win) { try { win.opener = null; } catch (e) {} }
+      else { window.location.href = url; }
+    }
+
+    function bindLink(el, url, label) {
+      const u = safeUrl(url);
+      if (u) el.setAttribute("href", u);
+      el.addEventListener("click", (e) => handleWebsiteAd(e, u, label));
+    }
+
+    function makeCta(text, url, label) {
+      const a = document.createElement("a");
+      a.className = "support-cta";
+      a.textContent = text;
+      a.setAttribute("href", "#");
+      bindLink(a, url, label);
+      return a;
+    }
+
+    // ======== বিজ্ঞাপন (শুধু আসল native AdMob ব্রিজ; ভুয়া কাউন্টডাউন নেই) ========
+    const AD_GUARD = { minEveryNth: 1, minGapSeconds: 0, nativeCallbackTimeoutMs: 30000 };
+    let adTapCount = 0;
+    let lastFullscreenAdAt = 0;
+
+    function validAdUnit(id) {
+      return typeof id === "string" && /^ca-app-pub-\d{16}\/\d{10}$/.test(id) && id.indexOf("ca-app-pub-3940256099942544") !== 0;
+    }
+
+    // Android debug বিল্ডে native নিজেই Google-এর টেস্ট বিজ্ঞাপন ব্যবহার করে; তাই টেস্টে config বদলাতে হয় না
+    function nativeDebug() {
+      try { return !!(window.AndroidAdMob && typeof window.AndroidAdMob.isDebugBuild === "function" && window.AndroidAdMob.isDebugBuild()); }
+      catch (e) { return false; }
+    }
+
+    function adsActive(ads, cfg) {
+      if (nativeDebug()) return true;
+      return !!(ads && ads.enabled === true && cfg && cfg.enabled === true && validAdUnit(cfg.adUnitId));
+    }
+
+    // বিজ্ঞাপন আগে থেকে লোড করে রাখতে native-কে জানায় (প্রথম ক্লিকেই বিজ্ঞাপন পাওয়ার জন্য)
+    function prepareNativeAds(ads) {
+      const api = window.AndroidAdMob;
+      const cfg = ads && ads.websiteOpenAd;
+      configureAppOpenAd(ads);
+      if (!api || typeof api.prepareInterstitial !== "function" || !adsActive(ads, cfg)) return;
+      try { api.prepareInterstitial((cfg && cfg.adUnitId) || ""); } catch (e) {}
+    }
+
+    // App Open: অ্যাপে ফিরে এলে (native চালায়)
+    function configureAppOpenAd(ads) {
+      const api = window.AndroidAdMob;
+      if (!api) return;
+      const ao = ads && ads.appOpenAd;
+      try {
+        if (adsActive(ads, ao) && typeof api.configureAppOpen === "function") {
+          api.configureAppOpen((ao && ao.adUnitId) || "", Math.round(Number(ao && ao.minGapSeconds) || 120));
+        } else if (typeof api.disableAppOpen === "function") {
+          api.disableAppOpen();
+        }
+      } catch (e) {}
+    }
+
+    function appendPrivacyOptionsCta(actions) {
+      try {
+        const api = window.AndroidAdMob;
+        if (!api || typeof api.isPrivacyOptionsRequired !== "function" || !api.isPrivacyOptionsRequired()) return;
+        const a = document.createElement("a");
+        a.className = "support-cta";
+        a.setAttribute("href", "#");
+        a.textContent = "🔒 বিজ্ঞাপনের গোপনীয়তা/সম্মতি বিকল্প";
+        a.addEventListener("click", (e) => { e.preventDefault(); try { api.showPrivacyOptions(); } catch (_) {} });
+        actions.appendChild(a);
+      } catch (e) {}
+    }
+
+    function adGateAllows(cfg) {
+      const every = Math.max(AD_GUARD.minEveryNth, Number(cfg.everyNthOpen) || 1);
+      const gapMs = Math.max(AD_GUARD.minGapSeconds, Number(cfg.minGapSeconds) || 0) * 1000;
+      adTapCount += 1;
+      if (adTapCount % every !== 0) return false;
+      return Date.now() - lastFullscreenAdAt >= gapMs;
+    }
+
+    function executePendingAction(action) {
+      if (!action) return;
+      if (action.mode === "website" && action.url) navigateDirect(action.url);
+    }
+
+    function completePendingAd() {
+      clearTimeout(adFallbackTimer);
+      const act = pendingAdAction;
+      pendingAdAction = null;
+      executePendingAction(act);
+    }
+
+    function startNativeAd(action, showFn) {
+      pendingAdAction = action;
+      lastFullscreenAdAt = Date.now();
+      clearTimeout(adFallbackTimer);
+      adFallbackTimer = setTimeout(completePendingAd, AD_GUARD.nativeCallbackTimeoutMs);
+      try { showFn(); } catch (e) { completePendingAd(); }
+    }
+
+    // Android native এই ফাংশনগুলো ডাকবে (বিজ্ঞাপন বন্ধ / ব্যর্থ / দেখানো যায়নি)
+    window.onAdClosed = window.onAdDismissed = window.onAdFailed = window.onAdFailedToShow = completePendingAd;
+
+    function handleWebsiteAd(event, url, label) {
+      if (event && event.preventDefault) event.preventDefault();
+      url = safeUrl(url);
+      if (!url) return;
+      const ads = currentConfig.ads || {};
+      const cfg = ads.websiteOpenAd || {};
+      const action = { mode: "website", url, label: label || "" };
+      if (!adsActive(ads, cfg) || isSupportUrl(url) || !adGateAllows(cfg) ||
+          !(window.AndroidAdMob && typeof window.AndroidAdMob.showInterstitial === "function")) {
+        executePendingAction(action);
+        return;
+      }
+      startNativeAd(action, () => window.AndroidAdMob.showInterstitial(url, cfg.adUnitId));
+    }
+
+    // ======== ticker ও নিচের ব্যানার ========
+    function setupTicker(tickerCfg) {
+      const bar = document.getElementById("tickerBar");
+      if (!tickerCfg || tickerCfg.enabled === false) { bar.style.display = "none"; return; }
+      bar.style.display = "flex";
+      document.getElementById("tickerBadge").textContent = "📢 " + (tickerCfg.badge || "জরুরি খবর");
+      const textEl = document.getElementById("tickerText");
+      textEl.textContent = tickerCfg.text || "";
+      textEl.style.setProperty("--ticker-duration", Math.max(8, Number(tickerCfg.speedSeconds) || 18) + "s");
+    }
+
+    function openTickerModal() {
+      const t = currentConfig.ticker || {};
+      document.getElementById("infoTitle").textContent = "📢 " + (t.fullTitle || t.badge || "জরুরি ঘোষণা");
+      const body = document.getElementById("infoBody");
+      body.textContent = "";
+      const p = document.createElement("p");
+      p.style.whiteSpace = "pre-line";
+      p.textContent = t.fullDetails || t.text || "";
+      const actions = document.createElement("div");
+      actions.className = "support-actions";
+      const waDisplay = (currentConfig.contact && currentConfig.contact.whatsapp) || DEFAULT_WHATSAPP;
+      actions.appendChild(makeCta("💬 WhatsApp: " + waDisplay, getWhatsAppUrl(), "WhatsApp"));
+      actions.appendChild(makeCta("👍 Facebook পেজ ভিজিট করুন", getFacebookUrl(), "Facebook"));
+      body.appendChild(p);
+      body.appendChild(actions);
+      openModal("infoModal");
+    }
+
+    // আসল AdMob ব্যানার: Android native ওভারলে করে। নিচে জায়গা রাখা হয়, HTML প্রচার-বার লুকানো থাকে।
+    function setupBottomBannerAd(bottomCfg) {
+      clearInterval(bottomAdTimer);
+      const bar = document.getElementById("bottomAdBar");
+      const ads = currentConfig.ads || {};
+      const nativeApi = window.AndroidAdMob;
+      if (adsActive(ads, bottomCfg) && nativeApi && typeof nativeApi.showBanner === "function") {
+        bar.style.display = "none";
+        document.body.style.paddingBottom = "32px";
+        try { nativeApi.showBanner(bottomCfg.adUnitId); } catch (e) {}
+        return;
+      }
+      if (nativeApi && typeof nativeApi.hideBanner === "function") { try { nativeApi.hideBanner(); } catch (e) {} }
+      if (!bottomCfg || bottomCfg.enabled !== true) {
+        bar.style.display = "none";
+        document.body.style.paddingBottom = "32px";
+        return;
+      }
+      bar.style.display = "block";
+      document.body.style.paddingBottom = "92px";
+      const slides = Array.isArray(bottomCfg.slides) && bottomCfg.slides.length > 0
+        ? bottomCfg.slides
+        : [{ tag: "INFO", title: "Malaysia Visa & Services Support", sub: "WhatsApp: " + DEFAULT_WHATSAPP, url: getFacebookUrl() }];
+      bottomAdIndex = 0;
+      renderBottomAdSlide(slides[0]);
+      if (slides.length > 1) {
+        bottomAdTimer = setInterval(() => {
+          bottomAdIndex = (bottomAdIndex + 1) % slides.length;
+          renderBottomAdSlide(slides[bottomAdIndex]);
+        }, Math.max(3000, Number(bottomCfg.rotateIntervalMs) || 6000));
+      }
+    }
+
+    function renderBottomAdSlide(slide) {
+      document.getElementById("bottomAdTag").textContent = slide.tag || "INFO";
+      document.getElementById("bottomAdTitle").textContent = slide.title || "";
+      document.getElementById("bottomAdSub").textContent = slide.sub || "";
+    }
+
+    function handleBottomAdClick() {
+      const b = (currentConfig.ads && currentConfig.ads.bottomBanner) || {};
+      const slides = Array.isArray(b.slides) && b.slides.length > 0 ? b.slides : [];
+      const slide = slides[bottomAdIndex] || {};
+      handleWebsiteAd(null, slide.url || getFacebookUrl(), slide.title || "");
+    }
+
+    // ======== মূল রেন্ডার ========
+    function renderApp(cfg) {
+      currentConfig = cfg;
+      const banner = cfg.banner;
+      document.getElementById("bannerTitle").textContent = banner.title || DEFAULT_CONFIG.banner.title;
+      document.getElementById("bannerDesc").textContent = banner.desc || DEFAULT_CONFIG.banner.desc;
+
+      setupSlider(banner.slides, banner.slideInterval);
+
+      setupTicker({ ...DEFAULT_CONFIG.ticker, ...(cfg.ticker || {}) });
+      setupBottomBannerAd(cfg.ads.bottomBanner);
+      prepareNativeAds(cfg.ads);
+
+      const grid = document.getElementById("servicesGrid");
+      grid.textContent = "";
+      cfg.services.filter(s => s && s.active !== false).forEach((service) => {
+        const subOptions = service.options.filter(o => o && o.url);
+        const hasFolder = subOptions.length > 0;
+        if (!hasFolder && !service.url) return;
+
+        const card = document.createElement(hasFolder ? "div" : "a");
+        card.className = "service-card" + (service.gold ? " gold" : "") + (hasFolder ? " has-folder" : "");
+        const title = service.bn || service.en || "সার্ভিস";
+
+        attachButtonBackgroundImage(card, service);
+
+        const iconWrap = document.createElement("div");
+        iconWrap.className = "service-icon-wrap";
+        iconWrap.appendChild(createIconElement(service.icon, hasFolder ? "📁" : "🔗"));
+        card.appendChild(iconWrap);
+
+        [["service-bn", service.bn], ["service-en", service.en], ["service-sub", service.sub]].forEach(([cls, txt]) => {
+          const d = document.createElement("div");
+          d.className = cls;
+          d.textContent = txt || "";
+          card.appendChild(d);
+        });
+
+        if (hasFolder) {
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+          const open = () => openFolderModalNow(title, subOptions);
+          card.addEventListener("click", open);
+          card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+        } else {
+          bindLink(card, service.url, title);
+        }
+        grid.appendChild(card);
+      });
+
+      const yt = cfg.youtube;
+      document.getElementById("ytTitle").textContent = yt.title || DEFAULT_CONFIG.youtube.title;
+      document.getElementById("ytDesc").textContent = yt.desc || DEFAULT_CONFIG.youtube.desc;
+      const ytCard = document.getElementById("ytCard");
+      ytCard.setAttribute("href", yt.url || "#");
+      ytCard.onclick = (e) => handleWebsiteAd(e, yt.url, yt.title);
+
+      schedulePrune();
+    }
+
+    function openFolderModalNow(title, options) {
+      document.getElementById("folderTitle").textContent = title;
+      const listEl = document.getElementById("folderList");
+      listEl.textContent = "";
+      options.forEach((opt) => {
+        const item = document.createElement("a");
+        item.className = "folder-item";
+        const label = opt.bn || opt.en || "সার্ভিস";
+        bindLink(item, opt.url, label);
+        item.addEventListener("click", () => closeModal("folderModal"));
+
+        attachButtonBackgroundImage(item, opt);
+
+        const left = document.createElement("div");
+        left.className = "folder-item-left";
+        left.appendChild(createIconElement(opt.icon, "🔗"));
+        const textCol = document.createElement("div");
+        const bn = document.createElement("div");
+        bn.className = "folder-item-bn";
+        bn.textContent = opt.bn || opt.en || "লিঙ্ক";
+        const sub = document.createElement("div");
+        sub.className = "folder-item-sub";
+        sub.textContent = opt.sub || opt.en || "";
+        textCol.appendChild(bn);
+        textCol.appendChild(sub);
+        left.appendChild(textCol);
+        const arrow = document.createElement("div");
+        arrow.className = "folder-item-arrow";
+        arrow.textContent = "খুলুন →";
+        item.appendChild(left);
+        item.appendChild(arrow);
+        listEl.appendChild(item);
+      });
+      openModal("folderModal");
+    }
+
+    function openInfoModal(type) {
+      const titleEl = document.getElementById("infoTitle");
+      const bodyEl = document.getElementById("infoBody");
+      const email = escapeHtml(getSupportEmail());
+      const actions = document.createElement("div");
+      actions.className = "support-actions";
+
+      if (type === "policy_gov") {
+        titleEl.textContent = "🛡️ প্রাইভেসি পলিসি অ্যান্ড গভর্নমেন্ট ডিসক্লেইমার";
+        bodyEl.innerHTML = `
+          <p><strong>গভর্নমেন্ট ডিসক্লেইমার:</strong> এটি কোনো সরকারি অ্যাপ নয়। মালয়েশিয়া সরকার, ইমিগ্রেশন বিভাগ (JIM), EMGS, CIDB বা FOMEMA-এর সাথে এই অ্যাপের কোনো দাপ্তরিক সম্পর্ক নেই; সব লিংক পাবলিক পোর্টালে নিয়ে যায়।</p>
+          <h3>প্রাইভেসি পলিসি</h3>
+          <p>এই অ্যাপে কোনো একাউন্ট বা লগইন নেই। অ্যাপ আপনার পাসপোর্ট, ভিসা নম্বর বা ব্যক্তিগত তথ্য চায় না, সংগ্রহ করে না বা ডেভেলপারের কাছে পাঠায় না। অফিসিয়াল ওয়েবসাইটে আপনি যে তথ্য দেন তা ওই ওয়েবসাইটের নিজস্ব নীতিমালা অনুযায়ী পরিচালিত হয়।</p>
+          <h3>ডেটা ও লোকাল সংরক্ষণ</h3>
+          <p>সার্ভিসের তালিকা, ঘোষণা ও ছবি দেখানোর জন্য অ্যাপ GitHub থেকে একটি পাবলিক কনফিগ ফাইল ও ছবি নামায়; এ সময় GitHub আপনার আইপি ও ডিভাইসের প্রযুক্তিগত তথ্য দেখতে পারে। বিজ্ঞাপন দেখানোর জন্য Google AdMob আলাদাভাবে কিছু তথ্য প্রক্রিয়া করে (নিচে দেখুন)। দ্রুত খোলা ও অফলাইনে চালানোর জন্য শেষ কনফিগ ও ছবিগুলো আপনার ফোনে সংরক্ষিত থাকে। অ্যাপ ডেটা মুছলে এগুলো মুছে যায়।</p>
+          <h3>বিজ্ঞাপন (Google AdMob)</h3>
+          <p>এই অ্যাপ Google AdMob-এর মাধ্যমে বিজ্ঞাপন দেখাতে পারে: ওয়েবসাইট খোলার আগে পূর্ণ পর্দার বিজ্ঞাপন, অ্যাপে ফিরে আসার সময় বিজ্ঞাপন এবং নিচে ব্যানার। বিজ্ঞাপন চালু থাকলে Google ও তার অংশীদাররা আপনার ডিভাইসের Advertising ID, আইপি ঠিকানা, অ্যাপ ব্যবহারের তথ্য ও ডায়াগনস্টিক ডেটা বিজ্ঞাপন দেখানো, পরিমাপ ও প্রতারণা রোধের জন্য প্রক্রিয়া করতে পারে। যেসব অঞ্চলে আইন অনুযায়ী প্রয়োজন (যেমন EEA, যুক্তরাজ্য), সেখানে বিজ্ঞাপনের আগে আপনার সম্মতি চাওয়া হবে। ডিভাইসের সেটিংস থেকে আপনি বিজ্ঞাপন ব্যক্তিগতকরণ সীমিত করতে বা Advertising ID রিসেট/মুছতে পারেন। WhatsApp, Facebook ও ইমেইল সাপোর্ট লিংকে কখনও বিজ্ঞাপন দেখানো হয় না।</p>
+          <h3>স্পন্সর করা বিজ্ঞাপন</h3>
+          <p>অ্যাপে স্থানীয় ব্যবসার স্পন্সর করা ছবি ও বিজ্ঞাপন "বিজ্ঞাপন" লেবেলসহ দেখানো হতে পারে। এগুলো অ্যাপের ডেভেলপার সরাসরি বসান; বিজ্ঞাপনদাতার পণ্য, দাম ও তথ্যের দায় বিজ্ঞাপনদাতার। অ্যাপ আপনার তথ্য স্পন্সরকে পাঠায় না। আপনি WhatsApp, ফোন, ইমেইল বা ওয়েবসাইটে যোগাযোগ করলে তখন তা ওই সেবার নিজস্ব নীতিতে চলে।</p>
+          <h3>শিশু</h3>
+          <p>এই অ্যাপ ১৩ বছরের কম বয়সীদের জন্য তৈরি নয় এবং আমরা তাদের তথ্য সংগ্রহ করি না।</p>
+          <h3>তথ্যসূত্র ও সতর্কতা</h3>
+          <p>তথ্যের উৎস: imigresen-online.imi.gov.my, malaysiavisa.imi.gov.my, visa.educationmalaysia.gov.my, cims.cidb.gov.my, expatservicesmy.com। টাকার ও স্বর্ণের রেট শুধু নির্দেশক; সিদ্ধান্ত নেওয়ার আগে মূল ওয়েবসাইটে যাচাই করুন।</p>
+          <h3>যোগাযোগ</h3>
+          <p>ইমেইল: ${email}</p>`;
+        const pp = safeUrl(currentConfig.contact && currentConfig.contact.privacyPolicyUrl);
+        if (pp) actions.appendChild(makeCta("🔒 অনলাইন প্রাইভেসি পলিসি দেখুন", pp, "Privacy Policy"));
+        actions.appendChild(makeCta("📢 Google-এর প্রাইভেসি পলিসি", "https://policies.google.com/privacy", "Google Privacy Policy"));
+        appendPrivacyOptionsCta(actions);
+        actions.appendChild(makeCta("✉️ ইমেইলে যোগাযোগ", getMailtoUrl(), "Email"));
+        bodyEl.appendChild(actions);
+      } else if (type === "help") {
+        titleEl.textContent = "💬 হেল্প সেন্টার";
+        bodyEl.innerHTML = `
+          <div class="faq-item"><div class="faq-q">সার্ভিস ও ভিসা চেক কীভাবে কাজ করে?</div>
+          <div class="faq-a">সার্ভিস বাটনে চাপ দিলে অপশন বা সরাসরি সংশ্লিষ্ট অফিসিয়াল ওয়েবসাইট খুলবে। সেখানে পাসপোর্ট নম্বর ও প্রয়োজনীয় তথ্য দিয়ে স্ট্যাটাস চেক করতে পারবেন।</div></div>
+          <div class="faq-item"><div class="faq-q">ইন্টারনেট স্লো বা বন্ধ থাকলে?</div>
+          <div class="faq-a">একবার ছবি ও সার্ভিস তালিকা নামলে তা ফোনে সংরক্ষিত থাকে; পরের বার অ্যাপ দ্রুত খুলবে, অফলাইনেও তালিকা দেখা যাবে। তবে অফিসিয়াল ওয়েবসাইট খুলতে ইন্টারনেট লাগবে।</div></div>
+          <div class="faq-item"><div class="faq-q">বিজ্ঞাপন কেন দেখানো হয়?</div>
+          <div class="faq-a">অ্যাপটি বিনামূল্যে রাখতে ও চালু রাখতে ওয়েবসাইট খোলার আগে বিজ্ঞাপন দেখানো হতে পারে। বিজ্ঞাপন বন্ধ হলে নির্ধারিত ওয়েবসাইট খুলে যাবে।</div></div>
+          <div class="faq-item"><div class="faq-q">সরাসরি যোগাযোগ ও সাপোর্ট</div>
+          <div class="faq-a">যেকোনো প্রশ্ন, লিংক আপডেট বা সহায়তার জন্য WhatsApp, Facebook পেজ বা ইমেইলে যোগাযোগ করুন। সাপোর্টে পাসপোর্টের ছবি বা গোপন তথ্য পাঠাবেন না।</div></div>`;
+        const waDisplay = (currentConfig.contact && currentConfig.contact.whatsapp) || DEFAULT_WHATSAPP;
+        actions.appendChild(makeCta("📱 WhatsApp: " + waDisplay, getWhatsAppUrl(), "WhatsApp"));
+        actions.appendChild(makeCta("👍 Facebook Page ভিজিট করুন", getFacebookUrl(), "Facebook Page"));
+        actions.appendChild(makeCta("✉️ ইমেইল: " + getSupportEmail(), getMailtoUrl(), "Email"));
+        appendPrivacyOptionsCta(actions);
+        bodyEl.appendChild(actions);
+      }
+      openModal("infoModal");
+    }
+
+    // ======== মডাল, ফোকাস ও Android back ========
+    function openModal(id) {
+      lastFocusedEl = document.activeElement;
+      const m = document.getElementById(id);
+      m.classList.add("open");
+      const btn = m.querySelector(".sheet-close");
+      if (btn) setTimeout(() => btn.focus(), 30);
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m.classList.contains("open")) return;
+      m.classList.remove("open");
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function" && document.body.contains(lastFocusedEl)) {
+        try { lastFocusedEl.focus(); } catch (e) {}
+      }
+    }
+
+    function handleBackdropClick(event, id) {
+      if (event.target && event.target.id === id) closeModal(id);
+    }
+
+    // Android Back বাটনের জন্য: কোনো মডাল খোলা থাকলে বন্ধ করে true ফেরত দেয়
+    window.handleBackPress = function () {
+      for (const id of ["sponsorPopup", "infoModal", "folderModal"]) {
+        const m = document.getElementById(id);
+        if (m && m.classList.contains("open")) { closeModal(id); return true; }
+      }
+      return false;
+    };
+
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") window.handleBackPress(); });
+
+    // ======== ব্যানার স্লাইডার (স্পন্সর স্লাইডে ক্লিক করলে বিস্তারিত) ========
+    let activeBannerSponsor = null;
+
+    function applyActiveSlide(data) {
+      const box = document.getElementById("bannerBox");
+      const tag = document.getElementById("bannerSponsorTag");
+      const sp = data && data.sponsor ? data.sponsor : null;
+      activeBannerSponsor = sp ? { sponsor: sp, image: data.image, invite: !!data.invite } : null;
+      box.classList.toggle("sponsor-active", !!sp);
+      box.classList.toggle("clickable", !!sp);
+      tag.hidden = !(sp && !data.invite);
+      if (sp) {
+        box.setAttribute("role", "button");
+        box.setAttribute("tabindex", "0");
+        box.setAttribute("aria-label", (sp.title || sp.name || "স্পন্সর") + " — বিস্তারিত দেখুন");
+      } else {
+        box.removeAttribute("role");
+        box.removeAttribute("tabindex");
+        box.removeAttribute("aria-label");
+      }
+    }
+
+    function buildInviteSlide(data) {
+      const el = document.createElement("div");
+      el.className = "banner-slide banner-invite";
+      const t = document.createElement("div");
+      t.className = "invite-title";
+      t.textContent = data.title || (data.sponsor && data.sponsor.title) || "";
+      const p = document.createElement("div");
+      p.className = "invite-text";
+      p.textContent = data.text || "";
+      const c = document.createElement("div");
+      c.className = "invite-cta";
+      c.textContent = "যোগাযোগ করুন ›";
+      el.appendChild(t); el.appendChild(p); el.appendChild(c);
+      return el;
+    }
+
+    function setupSlider(slides, intervalMs) {
+      clearInterval(slideTimer);
+      slideTimer = null;
+      const token = ++sliderToken;
+      const box = document.getElementById("bannerBox");
+      const slidesEl = document.getElementById("bannerSlides");
+      const dotsEl = document.getElementById("bannerDots");
+      slidesEl.textContent = "";
+      dotsEl.textContent = "";
+      applyActiveSlide(null);
+      if (!slides || slides.length === 0) { box.classList.remove("loading"); return; }
+      box.classList.add("loading");
+
+      const ready = [];
+      let curEl = null;
+      let failed = 0;
+      const show = (el) => {
+        curEl = el;
+        let idx = 0;
+        ready.forEach((r, k) => { r.el.classList.toggle("active", r.el === el); if (r.el === el) idx = k; });
+        Array.from(dotsEl.children).forEach((d, k) => d.classList.toggle("active", k === idx));
+        applyActiveSlide(ready[idx] ? ready[idx].data : null);
+      };
+      const renderDots = () => {
+        dotsEl.textContent = "";
+        if (ready.length > 1) ready.forEach(() => { const d = document.createElement("span"); d.className = "banner-dot"; dotsEl.appendChild(d); });
+      };
+      const startTimer = () => {
+        clearInterval(slideTimer);
+        slideTimer = null;
+        if (ready.length > 1) {
+          slideTimer = setInterval(() => {
+            const i = ready.findIndex((r) => r.el === curEl);
+            show(ready[(i + 1) % ready.length].el);
+          }, Math.max(1500, intervalMs));
+        }
+      };
+      const add = (el, data, idx) => {
+        if (token !== sliderToken) return;
+        slidesEl.appendChild(el);
+        ready.push({ el, data, idx });
+        ready.sort((a, b) => a.idx - b.idx);
+        box.classList.remove("loading");
+        renderDots();
+        show(curEl || ready[0].el);
+        startTimer();
+      };
+
+      slides.forEach((data, idx) => {
+        if (!data.image) { add(buildInviteSlide(data), data, idx); return; }
+        const img = document.createElement("img");
+        img.className = "banner-slide" + (data.sponsor && !data.invite ? " sponsor-img" : "");
+        img.alt = data.sponsor ? (data.sponsor.title || data.sponsor.name || "") : "";
+        img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+        loadImageInto([img], data.image, { trim: false }).then((ok) => {
+          if (token !== sliderToken) return;
+          if (!ok) {
+            img.remove();
+            failed += 1;
+            if (ready.length === 0 && failed === slides.length) box.classList.remove("loading");
+            return;
+          }
+          add(img, data, idx);
+        });
+      });
+      // সব ছবি ব্যর্থ হলেও শিমার থামাতে
+      setTimeout(() => { if (token === sliderToken && ready.length === 0) box.classList.remove("loading"); }, imageCacheCfg().fetchTimeoutMs + 6000);
+    }
+
+    function handleBannerClick() {
+      if (activeBannerSponsor) openSponsorModal(activeBannerSponsor.sponsor, activeBannerSponsor.image, activeBannerSponsor.invite);
+    }
+
+    // স্পন্সরের সাথে সরাসরি যোগাযোগের বাটন: বিজ্ঞাপন ছাড়াই খোলে
+    function makeDirectCta(text, url) {
+      const a = document.createElement("a");
+      a.className = "support-cta";
+      a.textContent = text;
+      a.setAttribute("href", "#");
+      a.addEventListener("click", (e) => { e.preventDefault(); navigateDirect(url); });
+      return a;
+    }
+
+    function openSponsorModal(sp, fallbackImage, isInvite) {
+      if (!sp) return;
+      document.getElementById("infoTitle").textContent = sp.title || sp.name || (isInvite ? "স্পন্সর হতে যোগাযোগ" : "স্পন্সর");
+      const body = document.getElementById("infoBody");
+      body.textContent = "";
+      const imgSrc = sp.image || fallbackImage;
+      if (imgSrc && !isInvite) {
+        const img = document.createElement("img");
+        img.className = "sponsor-detail-img";
+        img.alt = sp.title || sp.name || "";
+        img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+        body.appendChild(img);
+        loadImageInto([img], imgSrc, { trim: false }).then((ok) => { if (!ok) img.remove(); });
+      }
+      if (!isInvite) {
+        const tag = document.createElement("span");
+        tag.className = "ad-tag";
+        tag.textContent = "বিজ্ঞাপন";
+        body.appendChild(tag);
+      }
+      if (sp.name && sp.name !== sp.title) {
+        const n = document.createElement("p");
+        const s = document.createElement("strong");
+        s.textContent = sp.name;
+        n.appendChild(s);
+        body.appendChild(n);
+      }
+      [["", sp.text], ["📍 ", sp.address]].forEach(([prefix, txt]) => {
+        if (!txt) return;
+        const p = document.createElement("p");
+        p.style.whiteSpace = "pre-line";
+        p.textContent = prefix + txt;
+        body.appendChild(p);
+      });
+      const actions = document.createElement("div");
+      actions.className = "support-actions";
+      if (sp.whatsapp) actions.appendChild(makeDirectCta("💬 WhatsApp: " + sp.whatsapp, "https://wa.me/" + sp.whatsapp.replace(/[^0-9]/g, "")));
+      if (sp.phone) actions.appendChild(makeDirectCta("📞 কল করুন: " + sp.phone, "tel:" + sp.phone.replace(/[^0-9+]/g, "")));
+      if (sp.facebook) actions.appendChild(makeDirectCta("👍 Facebook", sp.facebook));
+      if (sp.website) actions.appendChild(makeDirectCta("🌐 ওয়েবসাইট", sp.website));
+      if (sp.email) actions.appendChild(makeDirectCta("✉️ ইমেইল: " + sp.email, "mailto:" + sp.email));
+      body.appendChild(actions);
+      if (!isInvite) {
+        const note = document.createElement("div");
+        note.className = "sponsor-note";
+        note.textContent = "এটি বিজ্ঞাপন। পণ্যের তথ্য, দাম ও মানের দায় বিজ্ঞাপনদাতার; লেনদেনের আগে নিজে যাচাই করুন।";
+        body.appendChild(note);
+      }
+      openModal("infoModal");
+    }
+
+    // ======== অ্যাপে ঢোকার পপআপ (প্রতিবার) ========
+    let popupState = "idle";
+    let popupSponsor = null;
+
+    async function maybeShowEntryPopup(cfg) {
+      const p = cfg && cfg.entryPopup;
+      if (popupState !== "idle" || !p || !p.enabled || !p.image) return;
+      if (performance.now() > 20000) return; // অনেক দেরিতে হঠাৎ পপআপ নয়
+      popupState = "loading";
+      const img = document.getElementById("popupImg");
+      const ok = await loadImageInto([img], p.image, { trim: false });
+      if (!ok) { popupState = "idle"; return; }
+      popupSponsor = p.sponsor;
+      img.alt = p.sponsor ? (p.sponsor.title || p.sponsor.name || "বিজ্ঞাপন") : "বিজ্ঞাপন";
+      document.getElementById("popupMore").hidden = !p.sponsor;
+      img.style.cursor = p.sponsor ? "pointer" : "default";
+      popupState = "shown";
+      openModal("sponsorPopup");
+    }
+
+    function openPopupDetails() {
+      if (!popupSponsor) return;
+      closeModal("sponsorPopup");
+      openSponsorModal(popupSponsor, (currentConfig.entryPopup && currentConfig.entryPopup.image) || "", false);
+    }
+
+    // ======== রিমোট কনফিগ ========
+    function applyConfig(raw) {
+      const normalized = normalizeConfig(raw);
+      const json = JSON.stringify(normalized);
+      if (json !== lastRenderedJson) {
+        lastRenderedJson = json;
+        renderApp(normalized);
+      }
+      maybeShowEntryPopup(normalized);
+      return normalized;
+    }
+
+    let configLoading = false;
+    async function refreshRemoteConfig() {
+      if (configLoading) return;
+      configLoading = true;
+      const status = document.getElementById("liveStatus");
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), CONFIG_TIMEOUT_MS) : null;
+      try {
+        const bustUrl = CONFIG_URL + (CONFIG_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+        const res = await fetch(bustUrl, { cache: "no-store", headers: { "Accept": "application/json" }, signal: controller ? controller.signal : undefined });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const normalized = applyConfig(await res.json());
+        try { localStorage.setItem(CONFIG_CACHE_KEY, JSON.stringify(normalized)); } catch (e) {}
+        status.textContent = "Live Synced";
+      } catch (err) {
+        status.textContent = "Offline / Saved";
+      } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+        configLoading = false;
+      }
+    }
+
+    function init() {
+      let shown = false;
+      try {
+        const cached = localStorage.getItem(CONFIG_CACHE_KEY);
+        if (cached) { applyConfig(JSON.parse(cached)); shown = true; }
+      } catch (e) { /* ক্যাশ নষ্ট হলে ডিফল্ট ব্যবহার */ }
+      if (!shown) applyConfig(DEFAULT_CONFIG);
+      refreshRemoteConfig();
+      window.addEventListener("online", refreshRemoteConfig);
+    }
+
+    // কীবোর্ড/অ্যাক্সেসিবিলিটি: ব্যানার ও টিকার
+    document.getElementById("bannerBox").addEventListener("click", handleBannerClick);
+    document.getElementById("bannerBox").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleBannerClick(); } });
+    document.getElementById("popupMore").addEventListener("click", openPopupDetails);
+    document.getElementById("popupImg").addEventListener("click", openPopupDetails);
+    document.getElementById("tickerBar").addEventListener("click", openTickerModal);
+    document.getElementById("tickerBar").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openTickerModal(); } });
+    document.getElementById("bottomAdInner").addEventListener("click", handleBottomAdClick);
+
+    init();
+
+  </script>
+</body>
+</html>

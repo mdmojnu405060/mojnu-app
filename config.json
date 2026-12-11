@@ -1,0 +1,254 @@
+{
+  "banner": {
+    "title": "WELCOME TO MALAYSIA",
+    "desc": "আপনার প্রয়োজনীয় সব সার্ভিস এক জায়গায়",
+    "slideInterval": 3500,
+    "slides": [
+      {
+        "image": "https://raw.githubusercontent.com/mdmojnu405060/Malaysia-visa-check/refs/heads/main/file_000000003d788206bf5e716d05783145.png"
+      },
+      {
+        "invite": true,
+        "title": "আপনার ব্যবসার বিজ্ঞাপন এখানে দিন",
+        "text": "হালাল ব্যবসার স্পন্সর হতে চাইলে যোগাযোগ করুন",
+        "sponsor": {
+          "title": "স্পন্সর হতে যোগাযোগ করুন",
+          "text": "আপনার দোকান বা সেবার বিজ্ঞাপন (ছবি, ঠিকানা ও দামসহ) এই অ্যাপে দিতে চাইলে নিচের মাধ্যমে যোগাযোগ করুন।",
+          "whatsapp": "+60176067689",
+          "facebook": "https://www.facebook.com/share/19dgVNf7Mr/",
+          "email": "mojnu405060@gmail.com"
+        }
+      }
+    ]
+  },
+  "ticker": {
+    "enabled": true,
+    "badge": "জরুরি খবর",
+    "text": "গুরুত্বপূর্ণ ঘোষণা: এটি কোনো সরকারি অ্যাপ নয়; সরকারি পোর্টালের তথ্য অফিসিয়াল সাইটে যাচাই করুন। যেকোনো সহায়তায় WhatsApp (+60176067689) বা Facebook পেজে যোগাযোগ করুন।",
+    "fullTitle": "জরুরি খবর ও গুরুত্বপূর্ণ ঘোষণা",
+    "fullDetails": "এটি কোনো সরকারি অ্যাপ নয়। ব্যবহারকারীদের সুবিধার্থে মালয়েশিয়ার অফিসিয়াল সরকারি ও পাবলিক ওয়েবসাইটের লিংক একসাথে দেওয়া হয়েছে। ভিসা, মেডিকেল বা রেট সংক্রান্ত তথ্য মূল ওয়েবসাইটে যাচাই করে নেবেন।\n\nযোগাযোগ ও সাপোর্ট:\n• WhatsApp: +60176067689\n• Facebook: https://www.facebook.com/share/19dgVNf7Mr/",
+    "speedSeconds": 18
+  },
+  "contact": {
+    "whatsapp": "+60176067689",
+    "facebook": "https://www.facebook.com/share/19dgVNf7Mr/",
+    "supportEmail": "mojnu405060@gmail.com",
+    "privacyPolicyUrl": "https://mdmojnu405060.github.io/Malaysia-visa-check/privacy-policy-malaysia-visa-services.html"
+  },
+  "ads": {
+    "enabled": true,
+    "provider": "admob_native_bridge",
+    "websiteOpenAd": {
+      "enabled": true,
+      "adUnitId": "ca-app-pub-6046953476235601/7089651247",
+      "everyNthOpen": 1,
+      "minGapSeconds": 5
+    },
+    "bottomBanner": {
+      "enabled": true,
+      "adUnitId": "ca-app-pub-6046953476235601/7514650519",
+      "rotateIntervalMs": 6000,
+      "slides": [
+        {
+          "tag": "SUPPORT • সাপোর্ট",
+          "title": "মালয়েশিয়া ভিসা, মেডিকেল ও রেট চেক এক অ্যাপে",
+          "sub": "অফিসিয়াল পোর্টাল ডিরেক্টরি • WhatsApp: +60176067689",
+          "url": "https://www.facebook.com/share/19dgVNf7Mr/"
+        },
+        {
+          "tag": "UPDATE • আপডেট",
+          "title": "বিমানের টিকিট ও ESKL অ্যাপয়েন্টমেন্ট আপডেট",
+          "sub": "AirAsia • Biman Bangladesh • দ্রুত লিংক অ্যাক্সেস",
+          "url": "https://wa.me/60176067689"
+        }
+      ]
+    },
+    "appOpenAd": {
+      "enabled": true,
+      "adUnitId": "ca-app-pub-6046953476235601/7836717160",
+      "minGapSeconds": 120
+    }
+  },
+  "youtube": {
+    "title": "MOJNU THE GAMER",
+    "desc": "আমাদের YouTube Channel",
+    "url": "https://youtube.com/@mojnuthegamer245?si=Wn-43GgwpkUK1JMq"
+  },
+  "appInfo": {
+    "appName": "MOJNU MALAYSIA VISA CHECK",
+    "version": "1.9.1",
+    "developer": "MOJNU THE GAMER",
+    "supportEmail": "mojnu405060@gmail.com",
+    "whatsapp": "+60176067689",
+    "facebook": "https://www.facebook.com/share/19dgVNf7Mr/",
+    "lastUpdated": "December 2026"
+  },
+  "services": [
+    {
+      "key": "visa_group",
+      "icon": "🛂",
+      "bgImage": "",
+      "bgOpacity": 1,
+      "bn": "ভিসা চেক",
+      "en": "Visa Check",
+      "sub": "Worker / Student / Tourist",
+      "gold": false,
+      "active": true,
+      "options": [
+        {
+          "icon": "👷",
+          "bgImage": "",
+          "bgOpacity": 1,
+          "bn": "ওয়ার্ক পারমিট / ওয়ার্কার ভিসা চেক",
+          "en": "Worker Visa / Work Permit Check",
+          "sub": "Malaysia ePASS / Immigration Check",
+          "url": "https://imigresen-online.imi.gov.my/eservices/checkEpassValid?hl=en-GB"
+        },
+        {
+          "icon": "🎓",
+          "bgImage": "",
+          "bgOpacity": 1,
+          "bn": "স্টুডেন্ট ভিসা চেক",
+          "en": "Student Visa Check",
+          "sub": "EMGS Application Status",
+          "url": "https://visa.educationmalaysia.gov.my/emgs/application/searchForm/"
+        },
+        {
+          "icon": "🧳",
+          "bgImage": "",
+          "bgOpacity": 1,
+          "bn": "টুরিস্ট ভিসা চেক",
+          "en": "Tourist Visa Check",
+          "sub": "Malaysia eVisa Status Check",
+          "url": "https://malaysiavisa.imi.gov.my/evisa/check-evisa"
+        }
+      ]
+    },
+    {
+      "key": "medical",
+      "icon": "🏥",
+      "bgImage": "",
+      "bgOpacity": 1,
+      "bn": "মেডিকেল চেক",
+      "en": "Medical Check",
+      "sub": "FOMEMA Status",
+      "url": "https://eservices.imi.gov.my/myimms/FomemaStatus?lang=en&module=fomema",
+      "gold": false,
+      "active": true
+    },
+    {
+      "key": "cidb",
+      "icon": "👷",
+      "bgImage": "",
+      "bgOpacity": 1,
+      "bn": "CIDB চেক",
+      "en": "CIDB Check",
+      "sub": "Worker Registration",
+      "url": "https://cims.cidb.gov.my/PBSearchv3/finder?lang=ms",
+      "gold": false,
+      "active": true
+    },
+    {
+      "key": "exchange",
+      "icon": "💱",
+      "bgImage": "",
+      "bgOpacity": 1,
+      "bn": "আজকের টাকার রেট",
+      "en": "Exchange Rate",
+      "sub": "MYR → BDT / NPR / IDR",
+      "url": "https://democorp.digitalmta.com/exchange",
+      "gold": false,
+      "active": true
+    },
+    {
+      "key": "gold",
+      "icon": "🪙",
+      "bgImage": "",
+      "bgOpacity": 1,
+      "bn": "স্বর্ণের আজকের রেট",
+      "en": "Today's Gold Rate",
+      "sub": "916 • 999 Gold",
+      "url": "https://chiangheng.com/",
+      "gold": true,
+      "active": true
+    },
+    {
+      "key": "passport",
+      "icon": "📘",
+      "bgImage": "",
+      "bgOpacity": 1,
+      "bn": "পাসপোর্ট চেক",
+      "en": "Passport Check",
+      "sub": "Passport Services",
+      "url": "https://imigresen-online.imi.gov.my/eservices/main",
+      "gold": false,
+      "active": true
+    },
+    {
+      "key": "eskl_appointment",
+      "icon": "📅",
+      "bgImage": "",
+      "bgOpacity": 1,
+      "bn": "ESKL অ্যাপয়েন্টমেন্ট",
+      "en": "ESKL Appointment",
+      "sub": "Book Appointment Slot",
+      "url": "https://www.expatservicesmy.com/ESKLPublicportal/Appointment/BookAppointment",
+      "gold": false,
+      "active": true
+    },
+    {
+      "key": "flight_group",
+      "icon": "✈️",
+      "bgImage": "",
+      "bgOpacity": 1,
+      "bn": "বিমানের টিকিট",
+      "en": "Flight Ticket",
+      "sub": "AirAsia / Biman Bangladesh",
+      "gold": false,
+      "active": true,
+      "options": [
+        {
+          "icon": "🛫",
+          "bgImage": "",
+          "bgOpacity": 1,
+          "bn": "এয়ার এশিয়া (AirAsia)",
+          "en": "AirAsia Flight Booking",
+          "sub": "airasia.com",
+          "url": "https://www.airasia.com/en/gb/"
+        },
+        {
+          "icon": "🇧🇩",
+          "bgImage": "",
+          "bgOpacity": 1,
+          "bn": "বিমান বাংলাদেশ এয়ারলাইন্স",
+          "en": "Biman Bangladesh Airlines",
+          "sub": "biman-airlines.com",
+          "url": "https://www.biman-airlines.com/#gsc.tab=0"
+        }
+      ]
+    }
+  ],
+  "imageCache": {
+    "enabled": true,
+    "maxEntries": 40,
+    "maxTotalMB": 20,
+    "maxImageMB": 4,
+    "maxAgeDays": 7,
+    "fetchTimeoutMs": 25000
+  },
+  "entryPopup": {
+    "enabled": false,
+    "image": "",
+    "sponsor": {
+      "name": "",
+      "title": "",
+      "text": "",
+      "address": "",
+      "phone": "",
+      "whatsapp": "",
+      "website": "",
+      "facebook": "",
+      "email": ""
+    }
+  }
+}
